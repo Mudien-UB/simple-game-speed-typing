@@ -20,7 +20,6 @@ public class GameView {
 	private final TextBox inputBox;
 	private final BlockingQueue<String> inputQueue = new LinkedBlockingQueue<>();
 	private final BasicWindow window;
-	private final Theme theme;
 
 	public GameView(Screen screen, Theme theme) {
 		this.gui = new MultiWindowTextGUI(
@@ -50,7 +49,6 @@ public class GameView {
 		panel.addComponent(new Label("Ketik kata lalu tekan ENTER:"));
 		panel.addComponent(inputBox);
 
-		this.theme = theme;
 		panel.setTheme(theme);
 		inputBox.setTheme(theme);
 		scoreLabel.setTheme(theme);
@@ -59,10 +57,8 @@ public class GameView {
 		window = new BasicWindow("Typing Speed Game");
 		window.setComponent(panel);
 
-		// 🔹 Set ukuran lebih besar (contoh 50x20)
 		window.setFixedSize(new TerminalSize(50, 20));
 
-		// 🔹 Posisi di tengah
 		window.setHints(Arrays.asList(Window.Hint.CENTERED));
 	}
 
@@ -79,13 +75,11 @@ public class GameView {
 		return input == null ? "" : input;
 	}
 
-	// ❌ jangan dipakai lagi
 	@Deprecated
 	public void showGameOver(int score) {
 		panel.addComponent(new Label("⏰ Game Over! Skor akhir: " + score));
 	}
 
-	// ✅ cara baru -> ganti layar
 	public void showGameOverScreen(int score) {
 		panel.removeAllComponents();
 

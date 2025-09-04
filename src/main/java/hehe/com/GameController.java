@@ -19,7 +19,7 @@ public class GameController {
 
 	public void start() {
 		int lengthWord = 3;
-		long time = 1000 * 30; // misal 30 detik buat tes (bisa 60.000 utk 1 menit)
+		long time = 1000 * 60; // 30 detik
 
 		generateWords(lengthWord);
 		view.updateWords(words);
@@ -54,7 +54,7 @@ public class GameController {
 					view.updateWords(words);
 				}
 				try {
-					Thread.sleep(100); // biar gak busy loop
+					Thread.sleep(100);
 				} catch (InterruptedException e) {
 					Thread.currentThread().interrupt();
 				}
@@ -75,7 +75,6 @@ public class GameController {
 
 		executor.shutdown();
 
-		// Jalankan loop GUI
 		view.start();
 	}
 

@@ -85,7 +85,7 @@ public class BWTheme implements Theme {
 
 			@Override
 			public <T extends Component> ComponentRenderer<T> getRenderer(Class<T> aClass) {
-				return null; // pakai renderer bawaan
+				return null;
 			}
 		};
 	}
